@@ -75,12 +75,12 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 .stack .c{width:30%;aspect-ratio:1;right:6%;bottom:-2%;border:6px solid var(--bg)}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.stack{max-width:460px;width:100%;margin-inline:auto}}
 .stats{background:var(--brown);color:#fff}
-.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.stats .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .stat b{display:block;font:800 clamp(38px,5vw,58px)/1 Rubik,sans-serif;color:var(--orange);direction:ltr;text-align:start}
 [dir=rtl] .stat b{text-align:right}
 .stat span{display:block;margin-top:8px;color:#ead9c8}
 .note{font-size:13px;margin-top:18px;color:#c9b6a8}
-@media(max-width:700px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.stats .wrap{gap:12px}.stat b{font-size:32px}.stat span{font-size:15px;line-height:1.4}}
 .about{max-width:760px}
 .co{background:var(--brown2);color:#f6ece4}
 .co .lede{color:#d9c6b8}
@@ -132,6 +132,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--orange);border-c
 .gal .gz:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
 .gal figcaption{pointer-events:none}
 .gal figcaption{position:absolute;bottom:0;inset-inline:0;padding:10px 12px;font-size:14px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.65))}
+.galmore{margin-top:20px}
 .gal .w{grid-column:span 2}.gal .t{grid-row:span 2}
 @media(max-width:820px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:180px}}
 @media(prefers-reduced-motion:reduce){.gal img{transition:none}html{scroll-behavior:auto}}
@@ -233,7 +234,6 @@ footer img{height:56px;width:auto;background:#fff;border-radius:10px;padding:6px
     <div class="stories he-only" id="work" hidden><h2 data-i="storiesH"></h2><div class="sto" id="sto"></div></div>
     <div class="partners" id="partners" hidden><h3 data-i="partnersH"></h3><div class="sign" id="sign"></div></div>
     <h2 data-i="coH"></h2>
-    <p class="lede" data-i="coP"></p>
     <ul class="pk" id="pk"></ul>
     <div class="formwrap" id="contact">
       <div>
@@ -260,8 +260,8 @@ footer img{height:56px;width:auto;background:#fff;border-radius:10px;padding:6px
 <section class="band" id="gallery">
   <div class="wrap">
     <h2 data-i="galH"></h2>
-    <p class="lede" data-i="galP"></p>
     <div class="gal" id="gal"></div>
+    <button type="button" class="btn g galmore" id="galmore" aria-controls="gal" hidden></button>
   </div>
 </section>
 
@@ -356,16 +356,16 @@ he:{skip:"דלג לתוכן",menu:"תפריט",
  ctaCo:"השאירו פרטים",ctaSt:"שיתופי פעולה עם התעשייה",
  aboutH:"מי אנחנו",
  aboutP1:"בונים קמה ב 2022 ביוזמת סטודנטים, כדי לחבר בין הלימודים לבין העבודה בשטח. בכל שנה צוות מתנדבים מפיק יחד עם המחלקה סיורים באתרי בנייה, ערבי בונים על הבר, יום ספורט ואת יום התעשייה, ומפרסם משרות לסטודנטים ולבוגרים.",
- coH:"לחברות: ככה עובדים איתנו",coP:"בוחרים את מה שמתאים לכם, ואת השאר בונים יחד.",
+ coH:"לחברות: ככה עובדים איתנו",
  storiesH:"שיתופי פעולה של הקהילה עם חברות מהתעשייה",partnersH:"חברות שבנו איתנו",formH:"בואו נבנה משהו ביחד",formP:"השאירו פרטים ונחזור אליכם תוך כמה ימי עבודה עם הצעה שמתאימה לכם.",
- fName:"שם מלא (חובה)",fCo:"חברה (חובה)",fRole:"תפקיד (לא חובה)",fMail:"מייל (חובה)",fPhone:"טלפון (לא חובה)",fInt:"מה מעניין אתכם?",fMsg:"ספרו לנו עוד (לא חובה)",fSend:"שליחה",
+ fName:"שם מלא (חובה)",fCo:"חברה (חובה)",fRole:"תפקיד (לא חובה)",fMail:"מייל (חובה)",fPhone:"טלפון (לא חובה)",fInt:"מה מעניין אתכם?",fMsg:"ספרו לנו עוד (לא חובה)",fSend:"שליחת הפנייה",fPick:"בחרו נושא",fNone:"לא נבחר",
  sending:"שולחים…",ok:"תודה! קיבלנו את הפנייה ונחזור אליכם בקרוב.",okDemo:"תצוגה מקדימה: הטופס עובד, אבל הפנייה לא נשלחה לשום מקום.",
  err:"הפנייה לא נשלחה. נסו שוב בעוד רגע, או כתבו לנו באינסטגרם @bgu.bonim.",missing:"נא למלא שם, חברה ומייל תקין.",
- pick:"מעניין אותי",galH:"מהשטח",galP:"רגעים מהאירועים של הקהילה.",
- stLine:"סטודנטים? העדכונים, האירועים והמשרות נמצאים אצלנו בוואטסאפ ובאינסטגרם.",stIg:"לאינסטגרם",stWa:"להצטרפות לוואטסאפ",
+ pick:"מעניין אותי",galH:"מהשטח",more:"עוד תמונות",less:"פחות תמונות",
+ stLine:"סטודנטים? העדכונים, האירועים והמשרות נמצאים אצלנו בוואטסאפ ובאינסטגרם.",stLineIg:"סטודנטים? עקבו אחרינו באינסטגרם.",stIg:"לאינסטגרם",stWa:"להצטרפות לוואטסאפ",
  foot:"קהילת בונים, המחלקה להנדסה אזרחית וסביבתית, אוניברסיטת בן גוריון בנגב",
  other:["עוד לא בטוחים, נשמח לשיחה","פרסום משרה ב\"דרוש בונה\""],
- statL:["סטודנטים ובוגרים בקהילה","פעילויות עד כה","משרות שפורסמו ב\"דרוש בונה\"","שנת ההקמה, ביוזמת סטודנטים"],
+ statL:["סטודנטים ובוגרים בקהילה","פעילויות עד כה","משרות שפורסמו ב\"דרוש בונה\""],
  pk:[["סיור באתר","קבוצת סטודנטים מגיעה לסיור מודרך בפרויקט שלכם."],["בונים על הבר","ערב קליל עם הרצאה קצרה של מהנדס מהחברה."],["חסות ליום הספורט","הלוגו שלכם על החולצות של כ 170 סטודנטים, ועמדה באירוע."],["יום התעשייה","מקום בפאנל המהנדסים ועמדת גיוס ביריד, בתחילת יוני."]],
  gal:["פאנל מהנדסים, יום התעשייה","יום הספורט","יריד החברות, יום התעשייה","סיור בפרויקט הספירלה","בונים על הבר, עם איגוד המהנדסים","יום הספורט","נטוורקינג ביום התעשייה","טורניר הטניס, יום הספורט","הקהל בפאנל","בונים על הבר","מתנות הקהילה"],
  a11y:`<h2 id="a11yH">הצהרת נגישות</h2><p class="upd">עודכנה: 13.12.2026</p>
@@ -398,16 +398,16 @@ en:{skip:"Skip to content",menu:"Menu",
  ctaCo:"Leave your details",ctaSt:"Our industry partnerships",
  aboutH:"About us",
  aboutP1:"BONIM was founded by students in 2022. Every year a volunteer team runs site tours, evenings at the bar, a sports day and the Industry Day, and shares jobs with students and alumni.",
- coH:"For companies: how we work together",coP:"Pick what fits you, and we will plan the rest together.",
+ coH:"For companies: how we work together",
  storiesH:"Our industry partnerships",partnersH:"Companies that built with us",formH:"Let's build something together",formP:"Leave your details and we will get back to you within a few working days with an offer that fits.",
- fName:"Full name (required)",fCo:"Company (required)",fRole:"Role (optional)",fMail:"Email (required)",fPhone:"Phone (optional)",fInt:"What interests you?",fMsg:"Tell us more (optional)",fSend:"Send",
+ fName:"Full name (required)",fCo:"Company (required)",fRole:"Role (optional)",fMail:"Email (required)",fPhone:"Phone (optional)",fInt:"What interests you?",fMsg:"Tell us more (optional)",fSend:"Send message",fPick:"Choose a topic",fNone:"Not selected",
  sending:"Sending…",ok:"Thank you! We received your message and will get back to you soon.",okDemo:"Preview: the form works, but the message was not sent anywhere.",
  err:"The message was not sent. Please try again in a moment, or message us on Instagram @bgu.bonim.",missing:"Please fill in your name, company and a valid email.",
- pick:"I'm interested",galH:"From the field",galP:"Moments from our community events.",
- stLine:"Students? Updates, events and jobs are on our WhatsApp and Instagram.",stIg:"Instagram",stWa:"Join on WhatsApp",
+ pick:"I'm interested",galH:"From the field",more:"More photos",less:"Fewer photos",
+ stLine:"Students? Updates, events and jobs are on our WhatsApp and Instagram.",stLineIg:"Students? Follow us on Instagram.",stIg:"Instagram",stWa:"Join on WhatsApp",
  foot:"BONIM, Department of Civil and Environmental Engineering, Ben Gurion University of the Negev",
  other:["Not sure yet, let's talk","Posting a job on \"Drush Boneh\""],
- statL:["students and alumni","activities so far","jobs posted on \"Drush Boneh\"","founded by students"],
+ statL:["students and alumni","activities so far","jobs posted on \"Drush Boneh\""],
  pk:[["Site tour","A group of students visits your project for a guided tour."],["Bonim at the bar","A relaxed evening with a short talk by one of your engineers."],["Sports Day sponsor","Your logo on the shirts of about 170 students, and a stand at the event."],["Industry Day","A seat on the engineers panel and a recruiting booth at the fair, in early June."]],
  gal:["Engineers panel, Industry Day","Sports Day","Company fair, Industry Day","Tour of the Spiral project","Bonim at the bar, with the Engineers Association","Sports Day","Networking at Industry Day","Tennis tournament, Sports Day","The panel audience","Bonim at the bar","Community gifts"],
  a11y:`<h2 id="a11yH">Accessibility statement</h2><p class="upd">Updated: 13.12.2026</p>
@@ -445,6 +445,7 @@ const imgSrc = (v, w) => { v = String(v||"").trim(); if (!v) return "";
 const pickL = (o, he, en) => (L==="en" && o[en]) ? o[en] : (o[he] || o[en] || "");
 
 let L = "he";
+let galOpen = false;
 const DEMO_MODE = !API_URL;
 let DATA = DEMO_MODE ? DEMO : FALLBACK;
 
@@ -456,6 +457,16 @@ const photos = () => {
     return DATA.photos.map((p,i) => ({src:imgSrc(p.id, 1400), thumb:imgSrc(p.id, 900), cap:pickL(p,"he","en"), cls:shapes[i%shapes.length], portrait:p.portrait}));
   }
   return LOCAL_PHOTOS.map((g,i) => ({src:`img/${g[0]}.jpg`, thumb:`img/${g[0]}.jpg`, cap:t.gal[i], cls:g[1], portrait:PORTRAIT.includes(g[0])}));
+};
+
+/* gallery: 4 photos first, the rest behind a button. Photos already shown at the top of the page go last */
+const drawGal = () => {
+  const t = T[L], top = ["industry-panel","tour-spiral","sport-joy"], isTop = p => top.some(n => p.src === `img/${n}.jpg`);
+  const all = photos(), eight = [...all.filter(p => !isTop(p)), ...all.filter(isTop)].slice(0, 8);
+  const ph = galOpen ? eight : eight.slice(0, 4).map(p => Object.assign({}, p, {cls:""}));
+  $("gal").innerHTML = ph.map(p => `<figure class="${p.cls}"><button type="button" class="gz" aria-label="${esc(p.cap ? t.enlarge+": "+p.cap : t.enlarge)}" data-src="${esc(p.src)}" data-cap="${esc(p.cap)}"><img src="${esc(p.thumb)}" alt="" loading="lazy"></button>${p.cap?`<figcaption aria-hidden="true">${esc(p.cap)}</figcaption>`:""}</figure>`).join("");
+  const more = $("galmore");
+  more.hidden = eight.length <= 4; more.textContent = galOpen ? t.less : t.more; more.setAttribute("aria-expanded", String(galOpen));
 };
 
 const render = () => {
@@ -477,13 +488,13 @@ const render = () => {
   } else $("evbar").hidden = true;
 
   /* stats */
-  const sv = [S.stat_members, S.stat_activities, S.stat_jobs, S.stat_year];
+  const sv = [S.stat_members, S.stat_activities, S.stat_jobs];
   $("stats").innerHTML = sv.map((v,i) => v ? `<div class="stat"><b>${esc(v)}</b><span>${esc(t.statL[i])}</span></div>` : "").join("");
   $("statsNote").textContent = L==="en" ? (S.stats_note_en||S.stats_note_he||"") : (S.stats_note_he||"");
 
   $("pk").innerHTML = t.pk.map(p => `<li class="pkr"><div><h3>${p[0]}</h3><p>${p[1]}</p></div><button type="button" class="pick" data-v="${esc(p[0])}" aria-label="${esc(t.pick+": "+p[0])}">${t.pick}</button></li>`).join("");
   const keep = $("interest").value;
-  $("interest").innerHTML = [...t.pk.map(p=>p[0]), ...t.other].map(o => `<option>${esc(o)}</option>`).join("");
+  $("interest").innerHTML = `<option value="${esc(t.fNone)}">${esc(t.fPick)}</option>` + [...t.pk.map(p=>p[0]), ...t.other].map(o => `<option>${esc(o)}</option>`).join("");
 
   /* stories */
   const ST = DATA.stories || [];
@@ -502,10 +513,10 @@ const render = () => {
     return `<div>${p.pending?`<span class="pend">${esc(t.pending)}</span>`:""}${src ? `<img src="${esc(src)}" alt="${esc(n)}" loading="lazy">` : esc(n)}</div>`; }).join("");
 
   /* gallery */
-  const ph = photos().slice(0, 8);
-  $("gal").innerHTML = ph.map(p => `<figure class="${p.cls}"><button type="button" class="gz" aria-label="${esc(p.cap ? t.enlarge+": "+p.cap : t.enlarge)}" data-src="${esc(p.src)}" data-cap="${esc(p.cap)}"><img src="${esc(p.thumb)}" alt="" loading="lazy"></button>${p.cap?`<figcaption aria-hidden="true">${esc(p.cap)}</figcaption>`:""}</figure>`).join("");
+  drawGal();
 
   const wa = safeUrl(S.whatsapp_link);
+  document.querySelector("[data-i=stLine]").textContent = wa ? t.stLine : t.stLineIg;
   $("st-links").innerHTML = " " + (wa ? `<a href="${esc(wa)}" rel="noopener">${t.stWa}</a> ` : "") + `<a href="https://www.instagram.com/bgu.bonim/" rel="noopener">${t.stIg}</a>`;
   $("status").textContent = ""; $("status").className = "status";
   $("legalX").textContent = "✕ " + t.backSite; if (legalOpen) fillLegal();
@@ -610,6 +621,7 @@ const lb = $("lb"), lbi = lb.querySelector("img");
 let opener = null;
 const lbClose = () => { if (!lb.classList.contains("on")) return; lb.classList.remove("on"); if (opener) opener.focus(); };
 const open = f => { opener = f; lbi.src = f.dataset.src; lbi.alt = f.dataset.cap; lb.classList.add("on"); $("lbClose").focus(); };
+$("galmore").addEventListener("click", () => { galOpen = !galOpen; drawGal(); });
 $("gal").addEventListener("click", e => { const f = e.target.closest(".gz"); if (f) open(f); });
 lb.addEventListener("click", e => { if (e.target!==lbi) lbClose(); });
 document.addEventListener("keydown", e => {
